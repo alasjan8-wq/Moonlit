@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cecil's Moonlit Frames | Photography Services</title>
+    <meta name="description" content="Cecil's Moonlit Frames - Professional photography services in Maagay, Antipolo, Philippines. Always open. Book your session now!">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-alt: #181825;
+            --gold: #d4a853;
+            --gold-light: #e8c97a;
+            --gold-pale: #f5e6c8;
+            --text-primary: #e8e6f0;
+            --text-secondary: #b0adc0;
+            --text-muted: #7a7894;
+            --accent: #c49b3f;
+            --border-subtle: #1e1e2e;
+            --border-gold: rgba(212, 168, 83, 0.3);
+            --star-color: #f0b90b;
+            --shadow-gold: 0 0 40px rgba(212, 168, 83, 0.15);
+            --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.4);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(212, 168, 83, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(180, 140, 60, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(200, 160, 70, 0.03) 0%, transparent 50%);
+            animation: ambientGlow 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientGlow {
+            0% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Floating particles */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: floatUp 8s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            30% {
+                opacity: 0.8;
+            }
+            60% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main wrapper */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- HEADER / NAV ---------- */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bg-card-alt), #1a1a28);
+            border: 2px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--gold);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+        .logo-text small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            font-family: var(--font-body);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1.5px solid var(--border-gold);
+            background: transparent;
+            color: var(--gold-light);
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 168, 83, 0.1);
+            border-color: var(--gold);
+            color: var(--gold-pale);
+            box-shadow: 0 0 24px rgba(212, 168, 83, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, #c49b3f, #d4a853, #b8892e);
+            color: #0a0a0f;
+            border: none;
+            font-family: var(--font-body);
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 28px rgba(212, 168, 83, 0.35);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .btn-primary:hover::after {
+            opacity: 1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 168, 83, 0.5);
+            color: #000;
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 16px rgba(212, 168, 83, 0.3);
+        }
+
+        .btn-primary-large {
+            padding: 16px 40px;
+            font-size: 1.15rem;
+            letter-spacing: 0.6px;
+            gap: 10px;
+        }
+        .btn-primary-large .btn-icon {
+            font-size: 1.3rem;
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 40px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 168, 83, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
+            font-weight: 700;
+            color: #f5e6c8;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease-out;
+            letter-spacing: -0.5px;
+        }
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #d4a853, #f0d78c, #c49b3f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            animation: fadeInUp 0.9s ease-out;
+            font-weight: 400;
+        }
+
+        .hero-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-location .loc-icon {
+            color: var(--gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-cta-wrap {
+            animation: fadeInUp 1.1s ease-out;
+            margin-bottom: 30px;
+        }
+
+        /* ---------- QUICK INFO STRIP ---------- */
+        .quick-info-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-card);
+        }
+        .quick-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .quick-info-item .qi-icon {
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+        .quick-info-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ---------- SERVICES SECTION ---------- */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--gold-pale);
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 26px 22px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: var(--shadow-card);
+        }
+        .service-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), var(--shadow-gold);
+        }
+        .service-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .service-card h3 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- REVIEWS SECTION ---------- */
+        .reviews-section {
+            margin-bottom: 50px;
+        }
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+        .review-card:hover {
+            border-color: var(--border-gold);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2a38, #1a1a28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            flex-shrink: 0;
+            border: 2px solid var(--border-gold);
+        }
+        .review-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .review-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+        .review-stars {
+            color: var(--star-color);
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+        .review-body {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-style: italic;
+            line-height: 1.6;
+            padding-left: 4px;
+            border-left: 3px solid var(--border-gold);
+            padding: 4px 0 4px 14px;
+        }
+        .review-recommends {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- CONTACT / FOOTER ---------- */
+        .contact-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 50px;
+            box-shadow: var(--shadow-card);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .contact-icon {
+            font-size: 1.3rem;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .contact-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+        .contact-value a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .contact-value a:hover {
+            color: var(--gold-pale);
+            text-decoration: underline;
+        }
+
+        /* ---------- MAP AREA ---------- */
+        .map-preview {
+            background: var(--bg-card-alt);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 30px;
+        }
+        .map-preview .map-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+        .map-preview p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .map-preview .address-strong {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .footer-social a:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 83, 0.1);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .quick-info-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .btn-primary-large {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating ambient particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon">🌙</div>
+                <div class="logo-text">
+                    Cecil's Moonlit Frames
+                    <small>PHOTOGRAPHY</small>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="https://www.instagram.com/cecil_lanticse?fbclid=IwY2xjawSAstFleHRuA2FlbQIxMABicmlkETE3WlYwRVBHN21rem4xeVNoc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlqo_ykzgsauo6q6-UGba0q1pHPI3busWJD0p_NgV-mral2nv4r4hSukajsT_aem_cCRnYGf8nyVM5jEuQOGQ3g"
+                    target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Instagram">
+                    📷 Instagram
+                </a>
+                <a href="tel:09474295148" class="btn-outline" aria-label="Call">
+                    📞 Call Us
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">✨ Always Open — Anytime, Anywhere</div>
+            <h1 class="hero-title">
+                Capture Moments Under the <span class="highlight">Moonlit</span> Sky
+            </h1>
+            <p class="hero-subtitle">
+                Professional photography services that turn fleeting moments into timeless art.
+            </p>
+            <p class="hero-location">
+                <span class="loc-icon">📍</span> Maagay, Antipolo, Philippines, 1870
+            </p>
+            <div class="hero-cta-wrap">
+                <a href="https://www.messenger.com/t/918663217990157/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-primary-large"
+                aria-label="Book Now via Messenger">
+                <span class="btn-icon">💬</span> Book Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick Info Strip -->
+    <div class="quick-info-strip">
+        <div class="quick-info-item">
+            <span class="qi-icon">🕐</span>
+            <span><strong>Business Hours:</strong> Always Open</span>
+        </div>
+        <div class="quick-info-item">
+            <span class="qi-icon">📍</span>
+            <span><strong>Location:</strong> Maagay, Antipolo, 1870</span>
+        </div>
+        <div class="quick-info-item">
+            <span class="qi-icon">⭐</span>
+            <span><strong>Rating:</strong> 5.0 ★★★★★</span>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <h2 class="section-title">Our Photography Services</h2>
+    <p class="section-subtitle">Every frame tells a story — we help you tell yours beautifully.</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <span class="service-icon">💍</span>
+            <h3>Weddings &amp; Engagements</h3>
+            <p>Romantic, dreamy captures of your most precious day under natural and moonlit settings.</p>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">👶</span>
+            <h3>Portraits &amp; Family</h3>
+            <p>Warm, genuine portraits that reflect the love and connection within your family.</p>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">🎓</span>
+            <h3>Graduation &amp; Milestones</h3>
+            <p>Celebrate achievements with stunning photos that mark life's important chapters.</p>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">🌟</span>
+            <h3>Events &amp; Occasions</h3>
+            <p>From birthdays to baptisms — we cover your special events with an artistic eye.</p>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">🌿</span>
+            <h3>Outdoor &amp; Nature Shoots</h3>
+            <p>Breathtaking outdoor sessions using Antipolo's scenic landscapes as your backdrop.</p>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">📸</span>
+            <h3>Product &amp; Branding</h3>
+            <p>Elevate your brand with high-quality product photography that stands out.</p>
+        </div>
+    </div>
+
+    <!-- Book Now CTA Mid-Page -->
+    <div style="text-align:center; margin-bottom:50px;">
+        <a href="https://www.messenger.com/t/918663217990157/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary btn-primary-large"
+        aria-label="Book Now via Messenger">
+        <span class="btn-icon">💬</span> Book Your Session Now
+    </a>
+</div>
+
+<!-- Reviews Section -->
+<h2 class="section-title">What Our Clients Say</h2>
+<p class="section-subtitle">All 5-Star Reviews — Because Your Satisfaction Is Our Priority ⭐⭐⭐⭐⭐</p>
+<div class="reviews-section">
+    <!-- Review 1 -->
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">JD</div>
+            <div>
+                <span class="review-recommends">👍 Recommends Cecil's Moonlit Frames</span>
+                <div class="review-name">Janel Daymil Mencias</div>
+            </div>
+            <span class="review-date">April 1</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-body">
+            "I'm very satisfied with this photographer's work. You truly exceeded my expectation from start to finish. The experience was seamless and enjoyable, and the final photos were absolutely stunning. Thank you for your amazing work — highly recommended. ❤️"
+        </p>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">CF</div>
+            <div>
+                <span class="review-recommends">👍 Recommends Cecil's Moonlit Frames</span>
+                <div class="review-name">Charmaine Franco</div>
+            </div>
+            <span class="review-date">January 22</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-body">
+            "Highly recommend for your photography needs ✨"
+        </p>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">JT</div>
+            <div>
+                <span class="review-recommends">👍 Recommends Cecil's Moonlit Frames</span>
+                <div class="review-name">Jane Tan</div>
+            </div>
+            <span class="review-date">December 5, 2025</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-body">
+            "Magaling yung photographer 🥰"
+        </p>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<div class="contact-section">
+    <h2 class="section-title" style="margin-bottom:6px;">Get In Touch</h2>
+    <p class="section-subtitle">We'd love to hear from you — reach out anytime!</p>
+    <div class="contact-grid">
+        <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">
+                    <a href="tel:09474295148">0947 429 5148</a>
+                </div>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                    <a href="mailto:cecillanticse16@gmail.com">cecillanticse16@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Maagay, Antipolo, Philippines, 1870</div>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+                <div class="contact-label">Business Hours</div>
+                <div class="contact-value">Always Open</div>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">📷</span>
+            <div>
+                <div class="contact-label">Instagram</div>
+                <div class="contact-value">
+                    <a href="https://www.instagram.com/cecil_lanticse?fbclid=IwY2xjawSAstFleHRuA2FlbQIxMABicmlkETE3WlYwRVBHN21rem4xeVNoc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlqo_ykzgsauo6q6-UGba0q1pHPI3busWJD0p_NgV-mral2nv4r4hSukajsT_aem_cCRnYGf8nyVM5jEuQOGQ3g"
+                    target="_blank" rel="noopener noreferrer">@cecil_lanticse</a>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <div>
+                <div class="contact-label">Messenger</div>
+                <div class="contact-value">
+                    <a href="https://www.messenger.com/t/918663217990157/"
+                    target="_blank" rel="noopener noreferrer">Chat with us on Messenger</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Map Preview -->
+<div class="map-preview">
+    <div class="map-icon">🗺️</div>
+    <p class="address-strong">📍 Maagay, Antipolo, Philippines, 1870</p>
+    <p>Serving Antipolo and nearby areas — we come to you or welcome you to our scenic shoot locations.</p>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-social">
+        <a href="https://www.instagram.com/cecil_lanticse?fbclid=IwY2xjawSAstFleHRuA2FlbQIxMABicmlkETE3WlYwRVBHN21rem4xeVNoc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlqo_ykzgsauo6q6-UGba0q1pHPI3busWJD0p_NgV-mral2nv4r4hSukajsT_aem_cCRnYGf8nyVM5jEuQOGQ3g"
+        target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">📷</a>
+        <a href="https://www.messenger.com/t/918663217990157/"
+        target="_blank" rel="noopener noreferrer" aria-label="Messenger" title="Messenger">💬</a>
+        <a href="tel:09474295148" aria-label="Phone" title="Call">📞</a>
+        <a href="mailto:cecillanticse16@gmail.com" aria-label="Email" title="Email">✉️</a>
+    </div>
+    <p>&copy; 2026 <strong>Cecil's Moonlit Frames</strong> — Photography Services. All rights reserved.</p>
+    <p style="margin-top:4px;">Maagay, Antipolo, Philippines, 1870 | Always Open | ⭐ 5.0 Rating</p>
+</footer>
+</div>
+
+<script>
+    // Create floating particles for ambient atmosphere
+    (function() {
+        const container = document.getElementById('particlesContainer');
+        const particleCount = 28;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 3 + 1.5;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            container.appendChild(particle);
+        }
+    })();
+
+    // Smooth scroll for any internal links (if added later)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    console.log('🌙 Cecil\'s Moonlit Frames — Online Booking System Ready');
+    console.log('📸 Book Now via Messenger: https://www.messenger.com/t/918663217990157/');
+    console.log('⭐ All 5-Star Reviews | Always Open | Maagay, Antipolo, Philippines');
+</script>
+</body>
+</html>
